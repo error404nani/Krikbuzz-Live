@@ -1,4 +1,4 @@
-# Krikbuzz Live
+# Krikbuzz Live: a live cricket match centre with AI
 
 A mobile-first, real-time cricket match centre powered by **WebSockets**, **Groq AI**, and **SQLite** — featuring an always-live looping demo match, gap-free reconnect replay (`since=<seq>`), over predictions & live leaderboard, rate-limited & AI-moderated fan chat, grounded **Ask the Match** Q&A, Redis Pub/Sub multi-instance scaling, and optional live **Fixtures** via Sportmonks Cricket API v2.0.
 
