@@ -118,8 +118,8 @@ sequenceDiagram
     participant C as All Connected Clients
     participant AI as Groq / Fallback AI
 
-    S->>DB: BEGIN IMMEDIATE; INSERT ball(seq=N); UPDATE matches.next_seq=N+1; COMMIT
-    opt Over just completed (isLegal && ballInOver == 6)
+    S->>DB: TXN - insert ball(seq=N) and increment next_seq
+    opt Over just completed (isLegal and ballInOver == 6)
         S->>DB: Score pending predictions (+10 / +3 / 0)
     end
     S->>H: broadcast({ type: "ball", seq: N, scoreboard, commentary: "" })
